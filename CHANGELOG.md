@@ -10,6 +10,7 @@ second number.
 
 ## [0.1.52] - 2026-12-17
 
+- Tests: real IQ1_S, IQ1_M and IQ2_S tensors (two shards of each, MIT, 7.3 MB, provenance and SHA-256 in `THIRD-PARTY-NOTICES.md`) vendored under `tests/fixtures/iqshards/`; `tests/real_iq_shards.rs` decodes them bit-identical to llama.cpp `9d57ce456c` and to Fuel 0.99.1's `BlockIq1S` / `BlockIq1M` / `BlockIq2S`, on every CI run (a mutated golden digest fails it). Every IQ type we decode now has a real file; `tools/golden/gen_real_iq2xs.py` takes a fixtures directory and output file.
 - Dependencies: `mlmf-core`, `mlmf-ggml`, `mlmf-gguf`, `mlmf-safetensors`, `mlmf-bnb` `~0.11.29` -> `~0.12.5`; dev-dependency `fuel-quantized` `~0.47.32` -> `~0.99.1` (the real-file decode checks pass against it); `ml-convertant-calibrate`'s path-dependency minimums `0.1.30` -> the workspace version (0.1.51).
 - Tests: three real IQ2_XS tensors (shards of `Thireus/Qwen3.5-0.8B-THIREUS-IQ2_XS-SPECIAL_SPLIT`, MIT, 4.7 MB) vendored under `tests/fixtures/iq2xs/` with licence, source revision and SHA-256 (`THIRD-PARTY-NOTICES.md`); `tests/real_iq2xs_fixtures.rs` decodes them bit-identical to llama.cpp `9d57ce456c` and to Fuel's `BlockIq2Xs`, on every CI run, no corpus needed. `tools/golden/gguf_dequant_reference.c` gains IQ2_XS and IQ2_S. mlmf has no IQ2_XS decoder to compare. Only IQ2_XS: IQ2_S and IQ1_M still have no real file.
 - Docs: ROADMAP row 19 drafted (differential for further formats).

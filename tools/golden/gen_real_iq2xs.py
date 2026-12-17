@@ -1,7 +1,9 @@
 """Regenerate tests/golden/real_iq2xs.tsv: for every IQ2_XS tensor in the vendored shards under tests/fixtures/iq2xs/, the SHA-256
 of ggml's own dequantize_row_iq2_xs output (little-endian f32), from the pinned llama.cpp.
 
-usage: gen_real_iq2xs.py <reference_binary_cmd> <workdir>
+usage: gen_real_iq2xs.py <reference_binary_cmd> <workdir> [fixtures_dir [out_tsv]]
+  (defaults: tests/fixtures/iq2xs, tests/golden/real_iq2xs.tsv; the IQ1_S / IQ1_M / IQ2_S shards:
+   tests/fixtures/iqshards tests/golden/real_iqshards.tsv)
   reference_binary_cmd  e.g. "wsl.exe -d Ubuntu-24.04 -- /root/out/gguf_dequant_reference" (tools/golden/gguf_dequant_reference.c)
   workdir               a scratch dir visible to both
 """
@@ -64,33 +66,39 @@ def wp(p, cmd):
     return p
 
 
+TYPES = {17: ("IQ2_XS", 74), 19: ("IQ1_S", 50), 22: ("IQ2_S", 82), 29: ("IQ1_M", 56)}
+
+
 def main():
     cmd, work = sys.argv[1].split(), os.path.abspath(sys.argv[2])
+    fdir = sys.argv[3] if len(sys.argv) > 3 else "tests/fixtures/iq2xs"
+    out_tsv = sys.argv[4] if len(sys.argv) > 4 else "tests/golden/real_iq2xs.tsv"
     rows = []
-    for path in sorted(glob.glob("tests/fixtures/iq2xs/*.gguf")):
+    for path in sorted(glob.glob(fdir + "/*.gguf")):
         name = os.path.basename(path)
         whole = hashlib.sha256(open(path, "rb").read()).hexdigest()
         base, ts = parse(path)
         spec, sel = [], []
         for n, dims, ty, off in ts:
-            assert ty == 17, (name, n, ty)  # IQ2_XS only
+            assert ty in TYPES, (name, n, ty)
+            tn, bb = TYPES[ty]
             nel = 1
             for d in dims:
                 nel *= d
             assert nel % 256 == 0
-            spec.append("%d %d %d %d %d" % (len(sel), ty, base + off, nel // 256 * 74, nel))
-            sel.append((n, nel))
+            spec.append("%d %d %d %d %d" % (len(sel), ty, base + off, nel // 256 * bb, nel))
+            sel.append((n, nel, tn))
         sp = os.path.join(work, "spec.txt")
         open(sp, "w").write("\n".join(spec) + "\n")
         out = os.path.join(work, "out")
         os.makedirs(out, exist_ok=True)
         ap = os.path.abspath(path)
         subprocess.run(cmd + [wp(ap, cmd), wp(sp, cmd), wp(out, cmd)], check=True)
-        for i, (n, nel) in enumerate(sel):
+        for i, (n, nel, tn) in enumerate(sel):
             d = open(os.path.join(out, "%d.f32" % i), "rb").read()
             assert len(d) == nel * 4
-            rows.append("\t".join([name, whole, n, "IQ2_XS", str(nel), hashlib.sha256(d).hexdigest()]))
-    open("tests/golden/real_iq2xs.tsv", "w", newline="\n").write("\n".join(rows) + "\n")
+            rows.append("\t".join([name, whole, n, tn, str(nel), hashlib.sha256(d).hexdigest()]))
+    open(out_tsv, "w", newline="\n").write("\n".join(rows) + "\n")
     print(len(rows), "rows")
 
 
