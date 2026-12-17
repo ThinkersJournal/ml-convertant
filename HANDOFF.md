@@ -10,6 +10,7 @@ State 2026-12-17 (main 0.1.50 after #52). FULL SPEED (THROTTLE.md). Timers die a
 
 **Real IQ2_* coverage:** only IQ2_XXS (a Phi-3 file). No real IQ2_XS / IQ2_S file tested; smallest public ones are 8B+. Say "random-block bit-identity to ggml 9d57ce456c only; no real IQ2_XS / IQ2_S file tested" in every PR until one is found.
 
+WAIT: database search (needs a browser session) | owner: pm, asked 2026-12-17T13:00Z via pm-kernels | check: pm-kernels message | daily
 WAIT: PM message "corpus runner online" | check: gh api repos/ThinkersJournal/ml-convertant/actions/runners --jq ".total_count" (0 on 2026-12-17; CireSnave 2026-11-21: wait for AntSpawn automation, never register one myself, never write C:/Models) | daily
 WAIT: maintainer reply on llama.cpp#32401 | check: gh issue view 32401 --repo ggml-org/llama.cpp --json comments --jq '.comments|length' | daily
 WAIT: weekly check for a small public IQ2_XXS/IQ2_XS/IQ2_S GGUF, then extend tests/real_iq_files.rs; weekly patent re-sweep (record privately) | Mondays
