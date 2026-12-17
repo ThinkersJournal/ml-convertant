@@ -26,7 +26,7 @@ version: `cargo run --release --example quantize_gguf -- in.gguf out.gguf q4_0`.
 | crate | status |
 |---|---|
 | `ml-convertant-core` | `ErrorReport` and the `Conversion` trait (0.1.1) |
-| `ml-convertant-ggml` | Q8_0, Q4_0, IQ4_NL, IQ4_XS and IQ3_S (importance vector optional), bit-exact vs llama.cpp `9d57ce456c` (IQ3_S except blocks with an exactly-zero sub-block, see CHANGELOG; IQ4_NL, IQ4_XS and IQ3_S unreleased: patent gate, see `docs/PATENT-SWEEP.md`); IQ3_XXS, IQ2_XXS, IQ2_XS and IQ2_S decode only, bit-identical to the same ggml commit on random blocks, and on real files for IQ3_XXS and IQ2_XXS only (unreleased, same gate) |
+| `ml-convertant-ggml` | Q8_0, Q4_0, IQ4_NL, IQ4_XS and IQ3_S (importance vector optional), bit-exact vs llama.cpp `9d57ce456c` (IQ3_S except blocks with an exactly-zero sub-block, see CHANGELOG; IQ4_NL, IQ4_XS and IQ3_S unreleased: release gate); IQ3_XXS, IQ2_XXS, IQ2_XS and IQ2_S decode only, bit-identical to the same ggml commit on random blocks, and on real files for IQ3_XXS and IQ2_XXS only (unreleased, same gate) |
 | `ml-convertant-nf4` | NF4 encode/decode and double quantization, byte-exact vs real bitsandbytes output (0.1.5) |
 | `ml-convertant-awq` | AWQ unpack/pack/repack, lossless, identical to Fuel's repack (0.1.6) |
 | `ml-convertant-gptq` | GPTQ (AutoGPTQ v1, 4-bit) unpack/pack/dequantize and conversion to the AWQ layout, lossless (0.1.29) |

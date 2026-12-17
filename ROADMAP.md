@@ -15,7 +15,7 @@ Order follows `docs/DESIGN.md` §4. Status as of 2026-11-14.
 | 7 | LoRA merge (f32, bounded; vs f64 reference) | done |
 | 7b | llama.cpp differential on hosted runners (gcc, pinned commit) | done |
 | 8 | mlmf glue (read -> convert -> write) | done (GGUF; safetensors later) |
-| 9 | Patent sweep: `docs/PATENT-SWEEP.md` (first record 2026-10-26: 22 read, all clear; re-sweep per its re-read triggers) | done (first pass) |
+| 9 | Patent review: records kept privately; re-review per their re-read triggers | done (first pass) |
 | 10 | K-quants: Q4_K (bit-exact vs ggml) | done |
 | 10b | K-quants: Q5_K (bit-exact vs ggml) | done |
 | 10c | K-quants: Q6_K (bit-exact vs ggml) | done |
@@ -31,4 +31,4 @@ Order follows `docs/DESIGN.md` §4. Status as of 2026-11-14.
 
 **Releases:** 0.1.24 (first; board 307 ruled C, 2026-11-01) and 0.1.31 published and tagged (crates.io latest of every crate, read 2026-11-19; tags v0.1.24, v0.1.31). Nothing later is published. Both 421 rulings are implemented.
 
-Candidates, unscheduled (no row until the PM or CireSnave says go): safetensors glue, NF4/AWQ bases for merge-into-quantized, GPTQ repack, calibration (re-sweep patents first, H9), IQ* K-quant formats, differential for other formats.
+Candidates, unscheduled (no row until the PM or CireSnave says go): safetensors glue, NF4/AWQ bases for merge-into-quantized, GPTQ repack, calibration (re-review patents first), IQ* K-quant formats, differential for other formats.

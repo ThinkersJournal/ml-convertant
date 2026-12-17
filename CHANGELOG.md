@@ -4,6 +4,10 @@ All notable changes to this workspace. One version number covers every crate (se
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0, a breaking change raises the
 second number.
 
+## [Unreleased]
+
+- Docs only: patent review records moved out of the public repository (kept privately); `docs/PATENT-SWEEP.md` and the IQ search note removed, with the patent identifiers and readings in design notes, README, ROADMAP and HANDOFF. No code change.
+
 ## [0.1.50] - 2026-12-17
 
 - CI: the `deny` job runs cargo-deny from the checksummed release binary of CodeRipper's composite action (no Docker Hub pull).
@@ -31,7 +35,7 @@ second number.
 ## [0.1.46]
 
 ### Changed
-- Docs only: weekly patent re-sweep of 2026-11-19 recorded in `docs/PATENT-SWEEP.md` (thin: four web queries, no patent database; H29 NXP CN115759224A and H30 Huawei US11632549B2 read, both outside as read; nothing needs review). IQ2_* real-file recheck: no small public file; one 1 GB IQ2_XXS candidate noted in HANDOFF.
+- Docs only: weekly review record of 2026-11-19 kept privately. IQ2_* real-file recheck: no small public file; one 1 GB IQ2_XXS candidate noted in HANDOFF.
 
 ## [0.1.45]
 
@@ -74,22 +78,22 @@ second number.
 
 ### Added
 - `ml-convertant-ggml`: IQ3_S (`quantize_iq3_s`, `quantize_iq3_s_weighted`, `dequantize_iq3_s`, `Iq3S`, `IQ3_S_BLOCK_BYTES`, `QK_IQ3_S`): ggml's `quantize_iq3_s` (256-element blocks of 110 bytes, a fixed grid of 512 four-element points, 4-bit sub-block scales, optional importance vector) reproduced in f32, byte-identical to llama.cpp `9d57ce456c` on the committed vectors (with and without an importance vector) and on random data; the CI differential gains `iq3_s`. The grid `iq3s_grid` is vendored with ggml's MIT licence and commit pin (`THIRD-PARTY-NOTICES.md`) and generated from the pinned checkout by `tools/golden/gen_iq3s_grid.py`, which also checks it against ggml's `kgrid_512`; CI regenerates it and diffs. The report is measured error only (no proven bound). `convert_file` gains `iq3_s`.
-- **Deliberate difference from ggml:** for a block whose 32-element sub-block is exactly zero while a later one is not, ggml `9d57ce456c` mis-places the later sub-blocks' grid indices and signs (its `continue` skips the output-pointer advance), so its own decode of that block is wrong; we write each sub-block where the decoder reads it. Bytes differ from ggml's only on such blocks (`golden_iq3_s.rs`, `iq3_s.rs` docs). No published version ships IQ* until the CPC/assignee patent database search is done or CireSnave decides (`docs/PATENT-SWEEP.md`).
+- **Deliberate difference from ggml:** for a block whose 32-element sub-block is exactly zero while a later one is not, ggml `9d57ce456c` mis-places the later sub-blocks' grid indices and signs (its `continue` skips the output-pointer advance), so its own decode of that block is wrong; we write each sub-block where the decoder reads it. Bytes differ from ggml's only on such blocks (`golden_iq3_s.rs`, `iq3_s.rs` docs). No published version ships IQ* until the CPC/assignee patent database search is done or CireSnave decides.
 
 ## [0.1.37]
 
 ### Added
-- `ml-convertant-ggml`: IQ4_XS (`quantize_iq4_xs`, `quantize_iq4_xs_weighted`, `dequantize_iq4_xs`, `Iq4Xs`, `IQ4_XS_BLOCK_BYTES`, `QK_IQ4_XS`): ggml's `quantize_iq4_xs` (256-element blocks of 136 bytes: f16 `d`, 6-bit sub-block scales, IQ4_NL's table; `ntry = 7`, optional importance vector) reproduced in f32, byte-identical to llama.cpp `9d57ce456c` on the committed vectors (with and without an importance vector, including sub-block scales that fall exactly half-way) and on five random seeds of 640000 values both ways locally; the CI differential gains `iq4_xs`. The report carries a proven per-element bound (IQ4_NL's per sub-block, with scale `d * l`); an overflowing scale is an error. `convert_file` gains `iq4_xs`. IQ3_S follows. **No published version ships IQ* until the CPC/assignee patent database search is done or CireSnave decides** (`docs/PATENT-SWEEP.md`).
+- `ml-convertant-ggml`: IQ4_XS (`quantize_iq4_xs`, `quantize_iq4_xs_weighted`, `dequantize_iq4_xs`, `Iq4Xs`, `IQ4_XS_BLOCK_BYTES`, `QK_IQ4_XS`): ggml's `quantize_iq4_xs` (256-element blocks of 136 bytes: f16 `d`, 6-bit sub-block scales, IQ4_NL's table; `ntry = 7`, optional importance vector) reproduced in f32, byte-identical to llama.cpp `9d57ce456c` on the committed vectors (with and without an importance vector, including sub-block scales that fall exactly half-way) and on five random seeds of 640000 values both ways locally; the CI differential gains `iq4_xs`. The report carries a proven per-element bound (IQ4_NL's per sub-block, with scale `d * l`); an overflowing scale is an error. `convert_file` gains `iq4_xs`. IQ3_S follows. **No published version ships IQ* until the CPC/assignee patent database search is done or CireSnave decides**.
 
 ## [0.1.36]
 
 ### Added
-- `ml-convertant-ggml`: IQ4_NL (`quantize_iq4_nl`, `quantize_iq4_nl_weighted`, `dequantize_iq4_nl`, `iq4_nl_block_bound`, `Iq4Nl`, `Iq4Error`, `KVALUES_IQ4NL`): ggml's `quantize_iq4_nl` (the `llama-quantize` encoder, `ntry = 7`, optional importance vector) reproduced in f32, byte-identical to llama.cpp `9d57ce456c` on the committed vectors (with and without an importance vector) and in the CI differential on random data. The report carries a proven per-element bound; a block whose scale overflows f32 is an error. `convert_file` gains `iq4_nl` and an optional importance file. IQ4_XS and IQ3_S follow. **No published version ships IQ* until the patent family check and the CPC/assignee database search are done or CireSnave decides** (`docs/PATENT-SWEEP.md`).
+- `ml-convertant-ggml`: IQ4_NL (`quantize_iq4_nl`, `quantize_iq4_nl_weighted`, `dequantize_iq4_nl`, `iq4_nl_block_bound`, `Iq4Nl`, `Iq4Error`, `KVALUES_IQ4NL`): ggml's `quantize_iq4_nl` (the `llama-quantize` encoder, `ntry = 7`, optional importance vector) reproduced in f32, byte-identical to llama.cpp `9d57ce456c` on the committed vectors (with and without an importance vector) and in the CI differential on random data. The report carries a proven per-element bound; a block whose scale overflows f32 is an error. `convert_file` gains `iq4_nl` and an optional importance file. IQ4_XS and IQ3_S follow. **No published version ships IQ* until the patent family check and the CPC/assignee database search are done or CireSnave decides**.
 
 ## [0.1.35]
 
 ### Added
-- `docs/PATENT-SWEEP.md`: IQ* re-sweep recorded as THIN (three web queries W8 to W10, no patent database searched): ideas 19 to 21, hit H23 (US11348009B2, per-layer bit-width selection), and a named-unread list. `docs/IQ-DESIGN.md`: design note for ROADMAP row 18 (IQ4_NL, IQ4_XS, IQ3_S, GGUF on-disk layouts, no kernel).
+- `docs/IQ-DESIGN.md`: design note for ROADMAP row 18 (IQ4_NL, IQ4_XS, IQ3_S, GGUF on-disk layouts, no kernel).
 
 ## [0.1.34]
 
@@ -105,36 +109,32 @@ second number.
 
 ### Added
 - `ml-convertant-calibrate`: `search_awq` (AWQ-style scale search: per-input-channel `s_i = mean|x_i|^alpha`, alpha on a 20-point grid, least output error on the calibration activations wins, alpha 0 is round to nearest so it is never worse), with `AwqSearch`, `Searched` (the quantized `W s`, the channel scales the caller folds into the preceding op, and weight, output and baseline reports). Output error is measured; the weight bound is proven for the effective weights.
-- `docs/PATENT-SWEEP.md`: idea 18, read on file, no new search. `docs/CALIBRATION-DESIGN.md`: corrected (the channel scale cannot be folded into the per-group AWQ scale; it is returned for the caller).
+- `docs/CALIBRATION-DESIGN.md`: corrected (the channel scale cannot be folded into the per-group AWQ scale; it is returned for the caller).
 
 ## [0.1.31]
 
 ### Added
 - `ml-convertant-calibrate` (new): `rtn_awq`, round-to-nearest quantization of `[OC, IC]` weights into the AWQ layout, with a weight `ErrorReport` carrying a proven per-group bound and, given a `CalibrationSet`, a measured output-error report. Bit-identical to the LoRA AWQ requantizer on shared inputs. The AWQ-style scale search is the next release. Re-exported by the facade as `calibrate`.
-- `docs/PATENT-SWEEP.md`: idea 17, read on file, no new search.
 
 ## [0.1.30]
 
 ### Changed
-- `docs/PATENT-SWEEP.md`: calibration re-sweep recorded as thin (two web queries W6 and W7, no patent database searched, no new row; H9 is the nearest read).
 
 ## [0.1.29]
 
 ### Added
 - `ml-convertant-gptq` (new): AutoGPTQ v1 4-bit layers (`qweight`, `qzeros` stored minus one, `scales`, optional `g_idx`): `unpack_hf`, `pack_hf`, `dequantize_logical`, `to_awq_logical` and the `GptqToAwq` conversion, lossless with a zero-error report. Activation-order layers dequantize but are refused by the AWQ conversion. Re-exported by the facade as `gptq`. The Marlin repack stays in baracuda.
-- `THIRD-PARTY-NOTICES.md`: AutoGPTQ (MIT) layout entry. `docs/PATENT-SWEEP.md`: idea 16, read on file, no new search.
+- `THIRD-PARTY-NOTICES.md`: AutoGPTQ (MIT) layout entry.
 
 ## [0.1.28]
 
 ### Added
 - `ml-convertant-lora`: `merge_lora_into_nf4` (NF4 base, same block size, f32 absmax out) and `merge_lora_into_awq` (AWQ layer in the logical layout; group-wise min/max round-to-nearest requantizer with f16 scale rounded up, not AWQ's activation-aware search). Each reports the chain's error against the exact f64 merge of the dequantized base with a proven bound. New `AwqRequantError`; the crate now depends on `ml-convertant-nf4`, `ml-convertant-awq` and `half`.
-- `docs/PATENT-SWEEP.md`: idea 15, read on file, no new search.
 
 ## [0.1.27]
 
 ### Added
 - `ml-convertant-mlmf`: `convert_safetensors` reads a safetensors file (dense F32/F16/BF16 tensors) and writes a GGUF with the selected tensors quantized, same `Plan`, per-tensor `ErrorReport` and outcomes as `convert_gguf`. Dimensions are reversed to GGUF `ne`, a scalar becomes a one-element vector, the caller supplies the GGUF metadata (`general.architecture` is required by MLMF's encoder), safetensors names are carried over unchanged. New `GlueError::Safetensors`. The GGUF path is refactored onto the same per-tensor helper with its tests unchanged.
-- `docs/PATENT-SWEEP.md`: idea 14 (safetensors as a source), read on file, no new search.
 
 ## [0.1.26]
 
@@ -145,7 +145,6 @@ second number.
 
 ### Added
 - `ml-convertant-lora`: `LoraAdapter::with_strength` adjusts an adapter's strength after load and before merge (ruling 421 Q2): `scale` times a factor, rounded once; `0.0` leaves the base bit-identical, a negative factor subtracts the adapter. Works for `merge_lora` and `merge_lora_into_quantized`.
-- `docs/PATENT-SWEEP.md`: idea 13 (strength adjustment) read against H8, no new search.
 
 ## [0.1.24]
 
@@ -153,13 +152,11 @@ second number.
 - `ml-convertant-names`: rename LoRA adapter tensors between the PEFT and GGUF forms, both directions, for the Llama-style layout (CireSnave ruling 421, 2026-11-12); unmeasured names refused with a typed error; reports when an embedding's data must be transposed.
 
 ### Changed
-- `docs/PATENT-SWEEP.md`: quotes the board 307 ruling (option C, 2026-11-01) verbatim from the board archive.
 
 ## [0.1.23]
 
 ### Changed
 - `mlmf-core`, `mlmf-ggml`, `mlmf-gguf`, `mlmf-bnb`, `mlmf-safetensors` pins raised from `~0.7.x` to `~0.11.29` (crates.io latest); workspace builds and tests pass.
-- `docs/PATENT-SWEEP.md`: board 307 ruled (2026-11-01, option C); per-crate re-read of the Nvidia pair US12045307B2 / US12412082B2 recorded (a reading, not legal advice).
 - `HANDOFF.md` rewritten without the release hold.
 
 ## [0.1.22]
@@ -173,7 +170,6 @@ second number.
 - `examples/quantize_gguf.rs` and a README hello (GGUF in, Q8_0 or Q4_0 out, error per tensor).
 
 ### Changed
-- `docs/PATENT-SWEEP.md`: verdicts read "outside as read" (a reading, not a clearance); the Nvidia pair US12045307B2 and US12412082B2 are stated as not read for this code.
 
 ## [0.1.20]
 
@@ -244,7 +240,6 @@ second number.
 ## [0.1.8]
 
 ### Added
-- `docs/PATENT-SWEEP.md`: first patent sweep record (22 patents read, all clear for conversions; re-read triggers listed).
 
 ## [0.1.7]
 
