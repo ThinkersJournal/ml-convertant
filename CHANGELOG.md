@@ -8,6 +8,12 @@ second number.
 
 - Docs: a private file was removed.
 
+## [0.1.52] - 2026-12-17
+
+- Dependencies: `mlmf-core`, `mlmf-ggml`, `mlmf-gguf`, `mlmf-safetensors`, `mlmf-bnb` `~0.11.29` -> `~0.12.5`; dev-dependency `fuel-quantized` `~0.47.32` -> `~0.99.1` (the real-file decode checks pass against it); `ml-convertant-calibrate`'s path-dependency minimums `0.1.30` -> the workspace version (0.1.51).
+- Tests: three real IQ2_XS tensors (shards of `Thireus/Qwen3.5-0.8B-THIREUS-IQ2_XS-SPECIAL_SPLIT`, MIT, 4.7 MB) vendored under `tests/fixtures/iq2xs/` with licence, source revision and SHA-256 (`THIRD-PARTY-NOTICES.md`); `tests/real_iq2xs_fixtures.rs` decodes them bit-identical to llama.cpp `9d57ce456c` and to Fuel's `BlockIq2Xs`, on every CI run, no corpus needed. `tools/golden/gguf_dequant_reference.c` gains IQ2_XS and IQ2_S. mlmf has no IQ2_XS decoder to compare. Only IQ2_XS: IQ2_S and IQ1_M still have no real file.
+- Docs: ROADMAP row 19 drafted (differential for further formats).
+
 ## [0.1.50] - 2026-12-17
 
 - CI: the `deny` job runs cargo-deny from the checksummed release binary of CodeRipper's composite action (no Docker Hub pull).

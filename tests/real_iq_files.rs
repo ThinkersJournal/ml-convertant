@@ -11,15 +11,15 @@
 //! microsoft/Phi-3-mini-128k-instruct, MIT, 1042936512 bytes, 124 IQ2_XXS tensors). The fifth is a third-party IQ1_S GGUF
 //! (`Ffftdtd5dtft/TinyLlama-1.1B-Chat-v1.0-IQ1_S-GGUF` at `fc49f963a202539c8e256d7c395182705e47f369`, GGUF-my-repo imatrix
 //! conversion of TinyLlama-1.1B-Chat-v1.0, Apache-2.0, 269967072 bytes: 108 IQ1_S and 22 IQ2_XXS tensors). IQ1_S is checked
-//! against ggml only: Fuel has no IQ1 decoder to compare. NO real IQ1_M / IQ2_XS / IQ2_S file is tested (none small
+//! against ggml only (Fuel 0.99 has an IQ1 decoder now; not wired here yet). Real IQ2_XS: `tests/real_iq2xs_fixtures.rs` (vendored shards). NO real IQ1_M / IQ2_S file is tested (none small
 //! and public found 2026-11-19): those are random-block bit-identity to ggml only.
 //! Two oracles, per tensor, compared bit for bit (f32 bit patterns):
 //! 1. ggml (all types, IQ1_S included): the file's SHA-256 column is the hash of `dequantize_row_*` output from llama.cpp at
 //!    `9d57ce456c`, built by `tools/golden/gguf_dequant_reference.c` (regenerate with
 //!    `tools/golden/gen_real_iq_dequant.py`). Our decode must hash the same.
 //! 2. Fuel (every type but IQ1_S): `fuel-quantized` (crates.io, `GgmlType::to_float` on `BlockIq4Nl` / `BlockIq4Xs` / `BlockIq3S` / `BlockIq3Xxs` / `BlockIq2Xxs`).
-//!    Its iq4.rs / iq_grid_types.rs / iq_grids.rs at Fuel `origin/main` (0.49.3, unpublished) are
-//!    identical to the published 0.47.32 ignoring line endings, measured 2026-11-16.
+//!    Its iq4.rs / iq_grid_types.rs / iq_grids.rs at Fuel `origin/main` (0.49.3, unpublished) were
+//!    identical to the published 0.47.32 ignoring line endings, measured 2026-11-16; the dev-dependency is now 0.99.1 and this test passes against it.
 //!
 //! The GGUF parser here is the test's own (header + tensor table), independent of the generator's.
 
