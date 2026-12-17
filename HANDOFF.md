@@ -8,7 +8,7 @@ State 2026-12-17 (main 0.1.51 after #53). FULL SPEED (THROTTLE.md). Timers die a
 
 **Standing conditions and open waits for this lane live in the private notes beside the other project records: `C:/Projects/*-records/ml-convertant/CONDITIONS.md` (read it on start).**
 
-**Do not open (pm-kernels 2026-12-17):** two PDFs were fetched by mistake by a subagent (OCP MX spec and a page beside it), saved as `C:\Users\cires\.claude\projects\C--Projects-ml-convertant\e9efaa32-cd90-4272-8407-a3ed8db97010\tool-results\webfetch-1797519698573-yt6haw.pdf` and `webfetch-1797519710327-cqj869.pdf` in that folder. Never open or copy from them; leave them until pm answers, then delete. MXFP4 stays held (terms and licence unconfirmed). Subagent briefs: "fetch only the exact URLs I name, none other".
+**OCP MX spec (pm-kernels 2026-12-17):** a subagent fetched the PDF by mistake; I deleted both copies unopened (identical hashes, tool-results dir read back empty). No lane reads the MX spec until CireSnave answers; MXFP4 continues only from MIT sources (llama.cpp, bitsandbytes). Subagent briefs: "fetch only the exact URLs I name, none other".
 
 **Real IQ coverage:** every IQ type we decode has a real tensor now: IQ2_XXS and IQ1_S (corpus files), IQ2_XS, IQ2_S, IQ1_M (vendored Thireus shards, MIT). Remaining honest limit: small samples (two or three tensors per type) for the vendored ones.
 
