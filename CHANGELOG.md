@@ -4,14 +4,17 @@ All notable changes to this workspace. One version number covers every crate (se
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0, a breaking change raises the
 second number.
 
+## [Unreleased]
+
+- Tests: AutoAWQ 0.2.9 and AutoGPTQ 0.7.1 differentials (`crates/ml-convertant-awq/tests/autoawq_golden.rs`, `crates/ml-convertant-gptq/tests/autogptq_golden.rs`): random packed layers (group 64 and 128) dequantize bit-identical to AutoAWQ's own `dequantize_gemm` (run as is) and to AutoGPTQ's 4-bit pure-torch dequantization (transcribed; sequential groups only, no g_idx). Generator `tools/golden/gen_autoawq_gptq_dequant.py`; both projects MIT, sdist hashes in `THIRD-PARTY-NOTICES.md`.
+- Tests: real IQ1_S, IQ1_M and IQ2_S tensors (two shards of each, MIT, 7.3 MB, provenance and SHA-256 in `THIRD-PARTY-NOTICES.md`) vendored under `tests/fixtures/iqshards/`; `tests/real_iq_shards.rs` decodes them bit-identical to llama.cpp `9d57ce456c` and to Fuel 0.99.1's `BlockIq1S` / `BlockIq1M` / `BlockIq2S`, on every CI run (a mutated golden digest fails it). Every IQ type we decode now has a real file; `tools/golden/gen_real_iq2xs.py` takes a fixtures directory and output file.
+
 ## [0.1.51] - 2026-12-17
 
 - Docs: a private file was removed.
 
 ## [0.1.52] - 2026-12-17
 
-- Tests: AutoAWQ 0.2.9 and AutoGPTQ 0.7.1 differentials (`crates/ml-convertant-awq/tests/autoawq_golden.rs`, `crates/ml-convertant-gptq/tests/autogptq_golden.rs`): random packed layers (group 64 and 128) dequantize bit-identical to AutoAWQ's own `dequantize_gemm` (run as is) and to AutoGPTQ's 4-bit pure-torch dequantization (transcribed; sequential groups only, no g_idx). Generator `tools/golden/gen_autoawq_gptq_dequant.py`; both projects MIT, sdist hashes in `THIRD-PARTY-NOTICES.md`.
-- Tests: real IQ1_S, IQ1_M and IQ2_S tensors (two shards of each, MIT, 7.3 MB, provenance and SHA-256 in `THIRD-PARTY-NOTICES.md`) vendored under `tests/fixtures/iqshards/`; `tests/real_iq_shards.rs` decodes them bit-identical to llama.cpp `9d57ce456c` and to Fuel 0.99.1's `BlockIq1S` / `BlockIq1M` / `BlockIq2S`, on every CI run (a mutated golden digest fails it). Every IQ type we decode now has a real file; `tools/golden/gen_real_iq2xs.py` takes a fixtures directory and output file.
 - Dependencies: `mlmf-core`, `mlmf-ggml`, `mlmf-gguf`, `mlmf-safetensors`, `mlmf-bnb` `~0.11.29` -> `~0.12.5`; dev-dependency `fuel-quantized` `~0.47.32` -> `~0.99.1` (the real-file decode checks pass against it); `ml-convertant-calibrate`'s path-dependency minimums `0.1.30` -> the workspace version (0.1.51).
 - Tests: three real IQ2_XS tensors (shards of `Thireus/Qwen3.5-0.8B-THIREUS-IQ2_XS-SPECIAL_SPLIT`, MIT, 4.7 MB) vendored under `tests/fixtures/iq2xs/` with licence, source revision and SHA-256 (`THIRD-PARTY-NOTICES.md`); `tests/real_iq2xs_fixtures.rs` decodes them bit-identical to llama.cpp `9d57ce456c` and to Fuel's `BlockIq2Xs`, on every CI run, no corpus needed. `tools/golden/gguf_dequant_reference.c` gains IQ2_XS and IQ2_S. mlmf has no IQ2_XS decoder to compare. Only IQ2_XS: IQ2_S and IQ1_M still have no real file.
 - Docs: ROADMAP row 19 drafted (differential for further formats).
