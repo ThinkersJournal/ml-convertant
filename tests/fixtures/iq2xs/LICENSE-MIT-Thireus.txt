@@ -1,0 +1,8 @@
+The repository Thireus/Qwen3.5-0.8B-THIREUS-IQ2_XS-SPECIAL_SPLIT (revision a11a0016163ccd173794a7b034dcaaf2d10ef6d1)
+declares `license: mit` in its model card (README.md front matter) and ships no separate licence file.
+The shards are quantized tensors of Qwen/Qwen3.5-0.8B (Apache-2.0 per its model card). Credit: Thireus
+(https://huggingface.co/Thireus). Source: https://huggingface.co/Thireus/Qwen3.5-0.8B-THIREUS-IQ2_XS-SPECIAL_SPLIT
+Copied byte for byte; SHA-256 in SHA256SUMS equals the Hub's LFS hash for each file.
+Standard MIT licence terms apply to the shards: permission is granted, free of charge, to use, copy, modify, merge,
+publish, distribute, sublicense and sell copies, provided the copyright notice and this permission notice are included;
+the files are provided "as is", without warranty of any kind.
