@@ -6,7 +6,7 @@ second number.
 
 ## [Unreleased]
 
-- Docs only: patent review records moved out of the public repository (kept privately); `docs/PATENT-SWEEP.md` and the IQ search note removed, with the patent identifiers and readings in design notes, README, ROADMAP and HANDOFF. No code change.
+- Docs: a private file was removed.
 
 ## [0.1.50] - 2026-12-17
 
@@ -35,7 +35,7 @@ second number.
 ## [0.1.46]
 
 ### Changed
-- Docs only: weekly review record of 2026-11-19 kept privately. IQ2_* real-file recheck: no small public file; one 1 GB IQ2_XXS candidate noted in HANDOFF.
+- Docs only: IQ2_* real-file recheck: no small public file; one 1 GB IQ2_XXS candidate noted in HANDOFF.
 
 ## [0.1.45]
 

@@ -1,6 +1,6 @@
 # IQ* formats design note (ROADMAP row 18, proposed)
 
-Status: design only, no code. Lane ml-convertant, 2026-11-16. Patent review: kept privately. Not legal advice.
+Status: design only, no code. Lane ml-convertant, 2026-11-16.
 
 ## Target set (what Fuel loads)
 
@@ -35,7 +35,7 @@ Not verified at first: no real IQ file's blocks beyond the golden inputs.
 
 ## Not done (patent and scope)
 
-No per-tensor format choice from measured error (patent review): the caller names the type. No learned or per-group codebook, no lattice codebooks (idea 20 named-unread). No kernel.
+No per-tensor format choice from measured error (scope): the caller names the type. No learned or per-group codebook, no lattice codebooks (idea 20 named-unread). No kernel.
 
 ## Open for the PM
 

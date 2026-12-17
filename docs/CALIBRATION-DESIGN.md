@@ -1,6 +1,6 @@
 # Calibration crate design note (ROADMAP row 17, proposed)
 
-Status: design only, no code. Lane ml-convertant, 2026-11-15. Patent review: kept privately. Not legal advice.
+Status: design only, no code. Lane ml-convertant, 2026-11-15.
 
 ## Name and scope
 
@@ -49,10 +49,10 @@ RTN on output error returns the RTN result (alpha 0) rather than a worse one. A 
 
 ## What we deliberately do not do (patent and scope)
 
-- No histogram, no tail discard, no moving-average maximum, no power-of-two clipping (patent review). Scales come from a mean of
+- No histogram, no tail discard, no moving-average maximum, no power-of-two clipping (scope). Scales come from a mean of
   absolute activations and a grid search on output error.
-- No training, no gradient step (patent review). Search is forward-only and grid-based.
-- No format auto-selection from measured error (patent review): the caller picks the target.
+- No training, no gradient step (scope). Search is forward-only and grid-based.
+- No format auto-selection from measured error (scope): the caller picks the target.
 - GPTQ's Hessian solve is out of this row; it needs its own sweep and its own go.
 
 ## Verification plan
