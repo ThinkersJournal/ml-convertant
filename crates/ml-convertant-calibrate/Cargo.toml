@@ -12,9 +12,9 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-ml-convertant-core = { path = "../ml-convertant-core", version = "0.1.50" }
-ml-convertant-awq = { path = "../ml-convertant-awq", version = "0.1.50" }
+ml-convertant-core = { path = "../ml-convertant-core", version = "0.1.51" }
+ml-convertant-awq = { path = "../ml-convertant-awq", version = "0.1.51" }
 half = "2"
 
 [dev-dependencies]
-ml-convertant-lora = { path = "../ml-convertant-lora", version = "0.1.50" }
+ml-convertant-lora = { path = "../ml-convertant-lora", version = "0.1.51" }
