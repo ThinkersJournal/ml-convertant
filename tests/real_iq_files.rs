@@ -11,8 +11,8 @@
 //! microsoft/Phi-3-mini-128k-instruct, MIT, 1042936512 bytes, 124 IQ2_XXS tensors). The fifth is a third-party IQ1_S GGUF
 //! (`Ffftdtd5dtft/TinyLlama-1.1B-Chat-v1.0-IQ1_S-GGUF` at `fc49f963a202539c8e256d7c395182705e47f369`, GGUF-my-repo imatrix
 //! conversion of TinyLlama-1.1B-Chat-v1.0, Apache-2.0, 269967072 bytes: 108 IQ1_S and 22 IQ2_XXS tensors). IQ1_S is checked
-//! against ggml only (Fuel 0.99 has an IQ1 decoder now; not wired here yet). Real IQ2_XS: `tests/real_iq2xs_fixtures.rs` (vendored shards). NO real IQ1_M / IQ2_S file is tested (none small
-//! and public found 2026-11-19): those are random-block bit-identity to ggml only.
+//! against ggml only here (Fuel 0.99 decodes IQ1_S; `tests/real_iq_shards.rs` compares it against both oracles on vendored shards).
+//! Real IQ2_XS, IQ2_S and IQ1_M tensors: `tests/real_iq2xs_fixtures.rs` and `tests/real_iq_shards.rs` (vendored shards, found 2026-12-17).
 //! Two oracles, per tensor, compared bit for bit (f32 bit patterns):
 //! 1. ggml (all types, IQ1_S included): the file's SHA-256 column is the hash of `dequantize_row_*` output from llama.cpp at
 //!    `9d57ce456c`, built by `tools/golden/gguf_dequant_reference.c` (regenerate with

@@ -4,6 +4,11 @@ All notable changes to this workspace. One version number covers every crate (se
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0, a breaking change raises the
 second number.
 
+## [0.1.53] - 2026-12-18
+
+- Tests: AutoAWQ 0.2.9 and AutoGPTQ 0.7.1 differentials (`crates/ml-convertant-awq/tests/autoawq_golden.rs`, `crates/ml-convertant-gptq/tests/autogptq_golden.rs`): random packed layers (group 64 and 128) dequantize bit-identical to AutoAWQ's own `dequantize_gemm` (run as is) and to AutoGPTQ's 4-bit pure-torch dequantization (transcribed; sequential groups only, no g_idx). Generator `tools/golden/gen_autoawq_gptq_dequant.py`; both projects MIT, sdist hashes in `THIRD-PARTY-NOTICES.md`.
+- Tests: real IQ1_S, IQ1_M and IQ2_S tensors (two shards of each, MIT, 7.3 MB, provenance and SHA-256 in `THIRD-PARTY-NOTICES.md`) vendored under `tests/fixtures/iqshards/`; `tests/real_iq_shards.rs` decodes them bit-identical to llama.cpp `9d57ce456c` and to Fuel 0.99.1's `BlockIq1S` / `BlockIq1M` / `BlockIq2S`, on every CI run (a mutated golden digest fails it). Every IQ type we decode now has a real file; `tools/golden/gen_real_iq2xs.py` takes a fixtures directory and output file.
+
 ## [0.1.51] - 2026-12-17
 
 - Docs: a private file was removed.
