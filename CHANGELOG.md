@@ -4,7 +4,7 @@ All notable changes to this workspace. One version number covers every crate (se
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0, a breaking change raises the
 second number.
 
-## [Unreleased]
+## 0.1.54 - 2026-12-19 (allocated by pm-assist; tests only, not breaking)
 
 - Tests: Q4_1, Q5_0 and Q5_1 decode to f32 (decoders in `crates/ml-convertant-ggml/tests/golden_legacy_decode.rs`, test code only, no encoder) bit-identical to llama.cpp's `dequantize_row_*` on 512 random blocks each; the CI differential job re-runs the reference.
 - Tests: bitsandbytes FP4 (block sizes 64 and 256, ragged last block) and LLM.int8() decode to f32 (decoders in `crates/ml-convertant-nf4/tests/golden_bnb_decode.rs`, test code only, no encoder) bit-identical to bitsandbytes' own CPU kernels; goldens from `tools/golden/gen_bnb_dequant.py` (provenance in `THIRD-PARTY-NOTICES.md`).
