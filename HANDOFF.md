@@ -1,10 +1,10 @@
 # HANDOFF (lane ml-convertant)
 
-State 2026-12-17 (main 0.1.51 after #53). FULL SPEED (THROTTLE.md). Timers die at restart: re-arm every WAIT with CronCreate on start (local tz UTC-7). Box-memory rule: CARGO_BUILD_JOBS=2, one cargo build at a time; run cargo through build-slot.py (it can queue for an hour).
+State 2026-12-19 (main 0.1.54 after #56). FULL SPEED (THROTTLE.md). Timers die at restart: re-arm every WAIT with CronCreate on start (local tz UTC-7). Box-memory rule: CARGO_BUILD_JOBS=2; run cargo through build-slot.py (it queued me up to ~110 min on 2026-12-19; run long cargo in the background).
 
 **On main (0.1.50; 0.1.31 is the latest published and tagged, read crates.io 2026-11-19):** core, ggml (Q8_0, Q4_0, IQ4_NL, IQ4_XS, IQ3_S encode/decode; IQ3_XXS, IQ2_XXS, IQ2_XS, IQ2_S, IQ1_S, IQ1_M DECODE only), kquants (Q2_K..Q6_K), nf4, awq, gptq, calibrate, lora, mlmf glue, names; CI differential vs llama.cpp. Rows 1 to 18 done. IQ3_S: ggml mis-places blocks with an exactly-zero sub-block, we keep our correct placement; upstream llama.cpp#32401 open, 0 comments 2026-12-17. One PR per project per day (CLAUDE.md s9); pm-assist allocates the version.
 
-**In flight:** #55 merged (0.1.53). Branch `legacy-decode-1218` (worktree `ml-convertant-wt-legacy`, on origin/main): Q4_1/Q5_0/Q5_1 decode vs llama.cpp and bitsandbytes FP4/int8 decode vs bitsandbytes (pinned 833649043474), both test code only, passing, workspace clippy+tests clean before the bnb commit; open ONE PR for both when the day's slot allows. Row 19 left: g_idx GPTQ, other GPTQ widths; MXFP4 held (no lane reads the MX spec). Run clippy on new test files before any READY.
+**In flight / next (pm-kernels [TASK] 2026-12-19, stated row, no blocker):** branch `gidx-1219` (worktree `ml-convertant-wt-gidx`, this HANDOFF only so far). Row 19 left: activation-order (g_idx) GPTQ and other GPTQ bit widths vs AutoGPTQ 0.7.1 (generator `tools/golden/gen_autoawq_gptq_dequant.py`, scratch venv needs torch+numpy; sdist hashes in THIRD-PARTY-NOTICES.md). Done and merged: AutoAWQ/AutoGPTQ (#55), Q4_1/Q5_0/Q5_1 vs llama.cpp and bnb FP4/int8 (#56, decode only in test code). MXFP4 held. One PR per day; run clippy on new test files before any READY (as_chunks, not chunks_exact).
 
 **Standing conditions and open waits for this lane live in the private notes beside the other project records: `C:/Projects/*-records/ml-convertant/CONDITIONS.md` (read it on start).**
 
