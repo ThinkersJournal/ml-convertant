@@ -24,6 +24,14 @@
   `create_dynamic_map(signed=True)` construction and `quantize_4bit(compress_statistics=True)` (offset =
   mean absmax, blockwise 8-bit quantization of `absmax - offset`). `ml-convertant-nf4` is our own Rust implementation;
   no bitsandbytes source is copied. The codebook is checked equal to the checkpoint's own `quant_map`.
+- FP4 and LLM.int8() decode goldens (`crates/ml-convertant-nf4/tests/golden/fp4_*`, `int8.*`): produced by
+  `tools/golden/gen_bnb_dequant.py`, which runs bitsandbytes' own CPU kernels (`dequantize_4bit` with `fp4`,
+  `int8_vectorwise_dequant`) from the commit's source archive (sha256
+  `27a8f7f7a0c78abcb436fc6c7c6be69fb8f410abf06e7d2e16446f47ec428cd6`; `functional.py` sha256
+  `520a9e9d3afba11124734df60e48a27e38b6389305df888834405b435e285817`, `backends/default/ops.py` sha256
+  `e39afd16dca6e6f34a14305ade0ba4acbb49dc2c7a9baf937341d7e33b682819`) with torch 2.16.0 (CPU) on random stored bytes.
+  The FP4 code table in `tests/golden_bnb_decode.rs` is the commit's `get_4bit_type("fp4")` values, normalized as
+  there. The inputs are random; no bitsandbytes file is copied.
 
 ## Qwen3-0.6B / unsloth bnb fixture (Apache-2.0)
 

@@ -24,7 +24,7 @@ static FILE*create(const char*path){
 void ggml_abort(const char*f,int l,const char*fmt,...){fprintf(stderr,"abort %s:%d\n",f,l);exit(2);}
 /* usage: iq_dequant_reference <format> blocks.bin out.f32
    Calls ggml's own dequantize_row_<format> on raw blocks (any bytes with a finite f16 scale are a valid block).
-   format: iq3_xxs, iq2_xxs, iq2_xs, iq2_s, iq1_s, iq1_m. */
+   format: iq3_xxs, iq2_xxs, iq2_xs, iq2_s, iq1_s, iq1_m, q4_1, q5_0, q5_1 (the last three are 32-element blocks). */
 int main(int argc,char**argv){
   if(argc<4)return 2;
   FILE*f=fopen(argv[2],"rb");if(!f){fprintf(stderr,"open failed\n");return 2;}
@@ -46,6 +46,15 @@ int main(int argc,char**argv){
   }else if(!strcmp(argv[1],"iq1_s")){
     if(nb%sizeof(block_iq1_s))return 2;n=nb/sizeof(block_iq1_s)*256;d=malloc(n*4);
     dequantize_row_iq1_s((const block_iq1_s*)b,d,n);
+  }else if(!strcmp(argv[1],"q4_1")){
+    if(nb%sizeof(block_q4_1))return 2;n=nb/sizeof(block_q4_1)*32;d=malloc(n*4);
+    dequantize_row_q4_1((const block_q4_1*)b,d,n);
+  }else if(!strcmp(argv[1],"q5_0")){
+    if(nb%sizeof(block_q5_0))return 2;n=nb/sizeof(block_q5_0)*32;d=malloc(n*4);
+    dequantize_row_q5_0((const block_q5_0*)b,d,n);
+  }else if(!strcmp(argv[1],"q5_1")){
+    if(nb%sizeof(block_q5_1))return 2;n=nb/sizeof(block_q5_1)*32;d=malloc(n*4);
+    dequantize_row_q5_1((const block_q5_1*)b,d,n);
   }else if(!strcmp(argv[1],"iq1_m")){
     if(nb%sizeof(block_iq1_m))return 2;n=nb/sizeof(block_iq1_m)*256;d=malloc(n*4);
     dequantize_row_iq1_m((const block_iq1_m*)b,d,n);
