@@ -12,7 +12,7 @@ State 2026-12-19 (main 0.1.54 after #56). FULL SPEED (THROTTLE.md). Timers die a
 
 **Real IQ coverage:** every IQ type we decode has a real tensor now: IQ2_XXS and IQ1_S (corpus files), IQ2_XS, IQ2_S, IQ1_M (vendored Thireus shards, MIT). Remaining honest limit: small samples (two or three tensors per type) for the vendored ones.
 
-WAIT: named wait on pm (see the private notes) | check: cat C:/Projects/patent-records/ml-convertant/CONDITIONS.md | wake: 2026-12-20T16:00:00Z
+WAIT: named wait on pm (see the private notes) | check: read the private notes | wake: 2026-12-20T16:00:00Z
 WAIT: PM message "corpus runner online" | check: gh api repos/ThinkersJournal/ml-convertant/actions/runners --jq .total_count | wake: 2026-12-20T16:00:00Z
 WAIT: maintainer reply on llama.cpp#32401 (baseline: 1 comment, pm disclosure by ciresnave-bot; act on any other author) | check: gh issue view 32401 --repo ggml-org/llama.cpp --json comments --jq '.comments|length' | wake: 2026-12-20T16:00:00Z
 WAIT: weekly check for more real IQ files and the weekly private-notes duties | check: gh api search/repositories -f q=IQ2_S+gguf --jq .total_count | wake: 2026-12-21T16:41:00Z
