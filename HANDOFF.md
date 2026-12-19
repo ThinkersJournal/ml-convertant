@@ -12,10 +12,10 @@ State 2026-12-19 (main 0.1.54 after #56). FULL SPEED (THROTTLE.md). Timers die a
 
 **Real IQ coverage:** every IQ type we decode has a real tensor now: IQ2_XXS and IQ1_S (corpus files), IQ2_XS, IQ2_S, IQ1_M (vendored Thireus shards, MIT). Remaining honest limit: small samples (two or three tensors per type) for the vendored ones.
 
-WAIT: named wait on pm (see the private notes) | daily
-WAIT: PM message "corpus runner online" | check: gh api repos/ThinkersJournal/ml-convertant/actions/runners --jq ".total_count" (0 on 2026-12-17; CireSnave 2026-11-21: wait for AntSpawn automation, never register one myself, never write C:/Models) | daily
-WAIT: maintainer reply on llama.cpp#32401 | check: gh issue view 32401 --repo ggml-org/llama.cpp --json comments --jq '.comments|length' | daily
-WAIT: weekly check for more real IQ files (a whole small IQ2_S / IQ1_M GGUF would let the corpus job cover them), weekly private-notes duties | Mondays
+WAIT: named wait on pm (see the private notes) | check: cat C:/Projects/patent-records/ml-convertant/CONDITIONS.md | wake: 2026-12-20T16:00:00Z
+WAIT: PM message "corpus runner online" | check: gh api repos/ThinkersJournal/ml-convertant/actions/runners --jq .total_count | wake: 2026-12-20T16:00:00Z
+WAIT: maintainer reply on llama.cpp#32401 (baseline: 1 comment, pm disclosure by ciresnave-bot; act on any other author) | check: gh issue view 32401 --repo ggml-org/llama.cpp --json comments --jq '.comments|length' | wake: 2026-12-20T16:00:00Z
+WAIT: weekly check for more real IQ files and the weekly private-notes duties | check: gh api search/repositories -f q=IQ2_S+gguf --jq .total_count | wake: 2026-12-21T16:41:00Z
 
 **Facts worth keeping:** Q8_0..Q6_K, IQ4_NL, IQ4_XS, IQ3_S byte-identical to ggml's own code (llama.cpp `9d57ce456c`); IQ3_XXS/IQ2_*/IQ1_* decode bit-identical on random blocks. NF4 reproduces a real bitsandbytes checkpoint. AWQ pack order checked against dense Qwen3-0.6B (not AutoAWQ code); GPTQ against one AutoRound-exported and one AutoGPTQ act-order checkpoint; LoRA merge vs PEFT 0.22.0 (synthetic adapter). IQ4_NL, IQ4_XS, IQ3_S decode checked on 420 real SmolLM2-135M tensors; encode byte-identical to ggml on real Qwen3-0.6B tensors and, with imatrix, on SmolLM2-135M row groups (tests/real_iq_imatrix.rs). Corpus-job tests (peft_merge, real_iq_imatrix) UNVERIFIED by CI until a runner exists.
 
