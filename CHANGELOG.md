@@ -7,6 +7,7 @@ second number.
 ## [Unreleased]
 
 - Tests: Q4_1, Q5_0 and Q5_1 decode to f32 (decoders in `crates/ml-convertant-ggml/tests/golden_legacy_decode.rs`, test code only, no encoder) bit-identical to llama.cpp's `dequantize_row_*` on 512 random blocks each; the CI differential job re-runs the reference.
+- Tests: bitsandbytes FP4 (block sizes 64 and 256, ragged last block) and LLM.int8() decode to f32 (decoders in `crates/ml-convertant-nf4/tests/golden_bnb_decode.rs`, test code only, no encoder) bit-identical to bitsandbytes' own CPU kernels; goldens from `tools/golden/gen_bnb_dequant.py` (provenance in `THIRD-PARTY-NOTICES.md`).
 
 ## [0.1.53] - 2026-12-18
 
