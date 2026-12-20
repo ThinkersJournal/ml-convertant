@@ -15,6 +15,7 @@ fn logical(ic: usize, oc: usize, group: usize, seed: u64) -> LogicalGptq {
     let mut r = Rng(0x9E37_79B9_7F4A_7C15 ^ seed);
     let groups = ic / group;
     LogicalGptq {
+        bits: 4,
         ic,
         oc,
         group_size: group,
@@ -91,6 +92,7 @@ fn a_hand_worked_word() {
     qweight[0] = 0x7654_3210;
     qweight[1] = 0xFFFF_FFFF;
     let hf = HfGptq {
+        bits: 4,
         ic: 8,
         oc: 8,
         group_size: 8,
@@ -185,6 +187,7 @@ fn bad_geometry_and_codes_are_refused() {
     assert!(matches!(unpack_hf(&hf), Err(GptqError::BadLen { .. })));
     assert!(matches!(
         unpack_hf(&HfGptq {
+            bits: 4,
             ic: 64,
             oc: 12,
             group_size: 32,

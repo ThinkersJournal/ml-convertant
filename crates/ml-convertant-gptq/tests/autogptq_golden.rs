@@ -34,6 +34,7 @@ fn check(
     out: &[u8],
 ) {
     let hf = HfGptq {
+        bits: 4,
         ic,
         oc,
         group_size,
