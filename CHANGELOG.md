@@ -4,6 +4,10 @@ All notable changes to this workspace. One version number covers every crate (se
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0, a breaking change raises the
 second number.
 
+## 0.1.55 - 2026-12-20 (allocated by pm-assist; tests only, not breaking)
+
+- Tests: GPTQ `g_idx` ordering checked against AutoGPTQ's own dequantisation (golden vectors, generator script in `tools/golden/`); test code only.
+
 ## 0.1.54 - 2026-12-19 (allocated by pm-assist; tests only, not breaking)
 
 - Tests: Q4_1, Q5_0 and Q5_1 decode to f32 (decoders in `crates/ml-convertant-ggml/tests/golden_legacy_decode.rs`, test code only, no encoder) bit-identical to llama.cpp's `dequantize_row_*` on 512 random blocks each; the CI differential job re-runs the reference.
