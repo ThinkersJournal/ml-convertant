@@ -37,6 +37,7 @@ fn check(ic: usize, oc: usize, group_size: usize, files: [&[u8]; 5]) {
         "control: the golden is in activation order, not sequential"
     );
     let hf = HfGptq {
+        bits: 4,
         ic,
         oc,
         group_size,

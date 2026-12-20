@@ -296,6 +296,7 @@ fn gptq_container_on_real_awq_codes() {
     ] {
         let a = unpack_hf(&awq_layer(&mut st, &format!("model.layers.{l}.{p}"))).unwrap();
         let g = LogicalGptq {
+            bits: 4,
             ic: a.ic,
             oc: a.oc,
             group_size: a.group_size,
@@ -536,6 +537,7 @@ fn gptq_against_dense(
             let scales = gptq.f16s(&format!("{name}.scales"));
             let (ic, oc) = (qs[0] * 8, qs[1]);
             let hf = HfGptq {
+                bits: 4,
                 ic,
                 oc,
                 group_size,
