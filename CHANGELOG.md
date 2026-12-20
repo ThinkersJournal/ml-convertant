@@ -4,6 +4,10 @@ All notable changes to this workspace. One version number covers every crate (se
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0, a breaking change raises the
 second number.
 
+## 0.2.0 - 2026-12-20 (allocated by pm-assist; Breaking: pre-1.0 minor bump)
+
+- **Breaking:** `HfGptq` and `LogicalGptq` gain a public `bits` field; GPTQ layers of 2, 3, 4 and 8 bits are read, checked against AutoGPTQ's own dequantisation (golden vectors, generator in `tools/golden/`); the zero-point reading is documented.
+
 ## 0.1.55 - 2026-12-20 (allocated by pm-assist; tests only, not breaking)
 
 - Tests: GPTQ `g_idx` ordering checked against AutoGPTQ's own dequantisation (golden vectors, generator script in `tools/golden/`); test code only.
