@@ -1,10 +1,10 @@
 # HANDOFF (lane ml-convertant)
 
-State 2026-12-17 (main 0.1.51 after #53). FULL SPEED (THROTTLE.md). Timers die at restart: re-arm every WAIT with CronCreate on start (local tz UTC-7). Box-memory rule: CARGO_BUILD_JOBS=2, one cargo build at a time; run cargo through build-slot.py (it can queue for an hour).
+State 2026-12-19 (main 0.1.54 after #56). FULL SPEED (THROTTLE.md). Timers die at restart: re-arm every WAIT with CronCreate on start (local tz UTC-7). Box-memory rule: CARGO_BUILD_JOBS=2; run cargo through build-slot.py (it queued me up to ~110 min on 2026-12-19; run long cargo in the background).
 
 **On main (0.1.50; 0.1.31 is the latest published and tagged, read crates.io 2026-11-19):** core, ggml (Q8_0, Q4_0, IQ4_NL, IQ4_XS, IQ3_S encode/decode; IQ3_XXS, IQ2_XXS, IQ2_XS, IQ2_S, IQ1_S, IQ1_M DECODE only), kquants (Q2_K..Q6_K), nf4, awq, gptq, calibrate, lora, mlmf glue, names; CI differential vs llama.cpp. Rows 1 to 18 done. IQ3_S: ggml mis-places blocks with an exactly-zero sub-block, we keep our correct placement; upstream llama.cpp#32401 open, 0 comments 2026-12-17. One PR per project per day (CLAUDE.md s9); pm-assist allocates the version.
 
-**In flight:** #55 merged (0.1.53). Branch `legacy-decode-1218` (worktree `ml-convertant-wt-legacy`, on origin/main): Q4_1/Q5_0/Q5_1 decode vs llama.cpp and bitsandbytes FP4/int8 decode vs bitsandbytes (pinned 833649043474), both test code only, passing, workspace clippy+tests clean before the bnb commit; open ONE PR for both when the day's slot allows. Row 19 left: g_idx GPTQ, other GPTQ widths; MXFP4 held (no lane reads the MX spec). Run clippy on new test files before any READY.
+**In flight / next (pm-kernels [TASK] 2026-12-19, stated row, no blocker):** branch `gidx-1219` (worktree `ml-convertant-wt-gidx`, this HANDOFF only so far). Row 19: g_idx GPTQ vs AutoGPTQ 0.7.1 qlinear_cuda.py DONE on branch (tests/autogptq_gidx_golden.rs, gen_autogptq_gidx_dequant.py, notices; tests+clippy pass; needs READY to pm-assist cc pm-kernels). Found: qlinear_cuda_old.py never reads g_idx, and the two files differ on stored zero nibble 15 (z=16 vs 0). Left: GPTQ 2/3/8 bits (crate is 4-bit only, needs crate support first) vs AutoGPTQ 0.7.1 (generator `tools/golden/gen_autoawq_gptq_dequant.py`, scratch venv needs torch+numpy; sdist hashes in THIRD-PARTY-NOTICES.md). Done and merged: AutoAWQ/AutoGPTQ (#55), Q4_1/Q5_0/Q5_1 vs llama.cpp and bnb FP4/int8 (#56, decode only in test code). MXFP4 held. One PR per day; run clippy on new test files before any READY (as_chunks, not chunks_exact).
 
 **Standing conditions and open waits for this lane live in the private notes beside the other project records: `C:/Projects/*-records/ml-convertant/CONDITIONS.md` (read it on start).**
 
@@ -12,10 +12,10 @@ State 2026-12-17 (main 0.1.51 after #53). FULL SPEED (THROTTLE.md). Timers die a
 
 **Real IQ coverage:** every IQ type we decode has a real tensor now: IQ2_XXS and IQ1_S (corpus files), IQ2_XS, IQ2_S, IQ1_M (vendored Thireus shards, MIT). Remaining honest limit: small samples (two or three tensors per type) for the vendored ones.
 
-WAIT: named wait on pm (see the private notes) | daily
-WAIT: PM message "corpus runner online" | check: gh api repos/ThinkersJournal/ml-convertant/actions/runners --jq ".total_count" (0 on 2026-12-17; CireSnave 2026-11-21: wait for AntSpawn automation, never register one myself, never write C:/Models) | daily
-WAIT: maintainer reply on llama.cpp#32401 | check: gh issue view 32401 --repo ggml-org/llama.cpp --json comments --jq '.comments|length' | daily
-WAIT: weekly check for more real IQ files (a whole small IQ2_S / IQ1_M GGUF would let the corpus job cover them), weekly private-notes duties | Mondays
+WAIT: named wait on pm (see the private notes) | check: read the private notes | wake: 2026-12-20T16:00:00Z
+WAIT: PM message "corpus runner online" | check: gh api repos/ThinkersJournal/ml-convertant/actions/runners --jq .total_count | wake: 2026-12-20T16:00:00Z
+WAIT: maintainer reply on llama.cpp#32401 (baseline: 1 comment, pm disclosure by ciresnave-bot; act on any other author) | check: gh issue view 32401 --repo ggml-org/llama.cpp --json comments --jq '.comments|length' | wake: 2026-12-20T16:00:00Z
+WAIT: weekly check for more real IQ files and the weekly private-notes duties | check: gh api search/repositories -f q=IQ2_S+gguf --jq .total_count | wake: 2026-12-21T16:41:00Z
 
 **Facts worth keeping:** Q8_0..Q6_K, IQ4_NL, IQ4_XS, IQ3_S byte-identical to ggml's own code (llama.cpp `9d57ce456c`); IQ3_XXS/IQ2_*/IQ1_* decode bit-identical on random blocks. NF4 reproduces a real bitsandbytes checkpoint. AWQ pack order checked against dense Qwen3-0.6B (not AutoAWQ code); GPTQ against one AutoRound-exported and one AutoGPTQ act-order checkpoint; LoRA merge vs PEFT 0.22.0 (synthetic adapter). IQ4_NL, IQ4_XS, IQ3_S decode checked on 420 real SmolLM2-135M tensors; encode byte-identical to ggml on real Qwen3-0.6B tensors and, with imatrix, on SmolLM2-135M row groups (tests/real_iq_imatrix.rs). Corpus-job tests (peft_merge, real_iq_imatrix) UNVERIFIED by CI until a runner exists.
 
