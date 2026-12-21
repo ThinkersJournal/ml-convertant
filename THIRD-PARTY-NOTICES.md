@@ -167,6 +167,10 @@
 - What we use: the block layouts, the table (copied as data into `crates/ml-convertant-ggml/src/iq_tables.rs`, generated, carrying this origin in its header) and the decode arithmetic. `iq1_s.rs` and `iq1_m.rs` are our own implementations; no ggml source file is in the crate.
 - Verification: `tools/golden/gen_iq_tables.py` is re-run by CI on the pinned checkout and diffed against the committed file; ggml's own `dequantize_row_iq1_s` / `_m` (`tools/golden/iq_dequant_reference.c`) are compared bit for bit on 768 random blocks each (`crates/ml-convertant-ggml/tests/golden/iq1_*.blocks.bin`, made by `tools/golden/gen_iq_blocks.py`), covering all 2048 grid points. No real IQ1_* file is tested.
 
+## ggml TQ1_0, TQ2_0 and Q8_K decode (MIT), test code only
+
+llama.cpp (ggml-org/llama.cpp `9d57ce456c94d241dde672b2db9cf18879766568`, MIT, credit to Georgi Gerganov and the ggml authors). The decoders in `crates/ml-convertant-ggml/tests/golden_ternary_q8k_decode.rs` are written from the layouts in `ggml-common.h` and the behaviour of `dequantize_row_tq1_0`, `dequantize_row_tq2_0` and `dequantize_row_q8_K`; no ggml source is copied. They are checked bit for bit against ggml's own functions (`tools/golden/iq_dequant_reference.c`, compiled against the pinned `ggml-quants.c`) on 64 random blocks each (`crates/ml-convertant-ggml/tests/golden/{tq1_0,tq2_0,q8_k}.*`, made by `tools/golden/gen_iq_blocks.py`), reproduced by CI. gcc 13.3 (`-O2 -DNDEBUG -ffp-contract=off`), Ubuntu 24.04. Q8_1 has no reference: `dequantize_row_q8_1` is commented out in that commit's `ggml-quants.h`.
+
 ## ggml K-quants (MIT), `ml-convertant-kquants`
 
 - Origin: https://github.com/ggml-org/llama.cpp, commit `9d57ce456c94d241dde672b2db9cf18879766568`
