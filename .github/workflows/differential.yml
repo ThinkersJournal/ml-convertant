@@ -107,7 +107,7 @@ jobs:
           cmp out/iq1_s.gold.deq $g/iq1_s.deq.f32
           out/ref_iq_dequant iq1_m $g/iq1_m.blocks.bin out/iq1_m.gold.deq
           cmp out/iq1_m.gold.deq $g/iq1_m.deq.f32
-          for f in q4_1 q5_0 q5_1; do
+          for f in q4_1 q5_0 q5_1 tq1_0 tq2_0 q8_k; do
             out/ref_iq_dequant $f $g/$f.blocks.bin out/$f.gold.deq
             cmp out/$f.gold.deq $g/$f.deq.f32
           done
