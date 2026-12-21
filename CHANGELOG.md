@@ -4,7 +4,7 @@ All notable changes to this workspace. One version number covers every crate (se
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0, a breaking change raises the
 second number.
 
-## Unreleased
+## 0.2.1 - 2026-12-21 (allocated by pm-assist)
 
 - Tests: TQ1_0, TQ2_0 and Q8_K decode to f32 (decoders in `crates/ml-convertant-ggml/tests/golden_ternary_q8k_decode.rs`, test code only, no encoder) bit-identical to llama.cpp's `dequantize_row_*` on 64 random blocks each; the CI differential job re-runs ggml's functions and compares. Q8_1 has no reference decoder in llama.cpp, so none is tested. `fuel-quantized` moves to `~0.101.1` and `mlmf-*` to `~0.13.1` (no code changes needed).
 

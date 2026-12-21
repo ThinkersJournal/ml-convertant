@@ -376,7 +376,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
 name = "ml-convertant"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "bytemuck",
  "fuel-quantized",
@@ -397,7 +397,7 @@ dependencies = [
 
 [[package]]
 name = "ml-convertant-awq"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "half",
  "ml-convertant-core",
@@ -405,7 +405,7 @@ dependencies = [
 
 [[package]]
 name = "ml-convertant-calibrate"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "half",
  "ml-convertant-awq",
@@ -415,11 +415,11 @@ dependencies = [
 
 [[package]]
 name = "ml-convertant-core"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "ml-convertant-ggml"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "half",
  "ml-convertant-core",
@@ -427,7 +427,7 @@ dependencies = [
 
 [[package]]
 name = "ml-convertant-gptq"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "half",
  "ml-convertant-awq",
@@ -436,7 +436,7 @@ dependencies = [
 
 [[package]]
 name = "ml-convertant-kquants"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "half",
  "ml-convertant-core",
@@ -444,7 +444,7 @@ dependencies = [
 
 [[package]]
 name = "ml-convertant-lora"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "half",
  "ml-convertant-awq",
@@ -456,7 +456,7 @@ dependencies = [
 
 [[package]]
 name = "ml-convertant-mlmf"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "half",
  "ml-convertant-core",
@@ -470,11 +470,11 @@ dependencies = [
 
 [[package]]
 name = "ml-convertant-names"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "ml-convertant-nf4"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "half",
  "ml-convertant-core",
