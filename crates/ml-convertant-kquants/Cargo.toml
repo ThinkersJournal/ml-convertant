@@ -12,5 +12,5 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-ml-convertant-core = { path = "../ml-convertant-core", version = "0.2.1" }
+ml-convertant-core = { path = "../ml-convertant-core", version = "0.2.2" }
 half = "2"
