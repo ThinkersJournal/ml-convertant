@@ -4,6 +4,10 @@ All notable changes to this workspace. One version number covers every crate (se
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Pre-1.0, a breaking change raises the
 second number.
 
+## Unreleased
+
+- Docs: `easyants-card.toml` (the EasyAnts hub card; shows lines 11 to 20 of `examples/quantize_gguf.rs`) and `tests/card.rs`, which fails when the shown lines change.
+
 ## 0.2.2 - 2026-12-23 (allocated by pm-assist; docs only, not breaking)
 
 - Docs: ROADMAP row 19 updated.

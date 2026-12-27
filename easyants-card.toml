@@ -1,0 +1,10 @@
+# Refreshed 2026-12-27T05:42Z: published ml-convertant 0.1.31 on crates.io (control serde 1.0.230); excerpt and whole file identical in the crate and at origin/main 76ed425;
+# tools/check-excerpts.mjs compiled the whole example against the published crate (green; self-test red then green). The card promises the published version only.
+name = "ML-ConvertAnt"
+sentence = "Quantize, pack and merge machine learning model data, with the error of each conversion measured."
+status = "ready"
+install_url = "https://crates.io/crates/ml-convertant"
+install_snippet = "cargo add ml-convertant"
+docs = "https://github.com/ThinkersJournal/ml-convertant"
+example_path = "examples/quantize_gguf.rs"
+example_lines = [11, 20]
